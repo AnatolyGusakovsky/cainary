@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 1: Core engine.** Phase 0 is waiting for review in [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1). The statistics core is stacked on it.
+**Phase 1: Core engine.** Phase 0 is waiting for review in [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1). Phase 1 is complete in stacked pull requests #2 and #3. Next is Phase 3, the Playwright plugin (Phase 2 was dropped).
 
 ## Phase 0: Foundations
 
@@ -24,8 +24,8 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] pass^k estimator
 - [x] Fisher's exact test for regressions
 - [x] Verdicts (pass, fail, flaky, regressed, noise) with plain-language reasons
-- [ ] Baseline read, write and compare
-- [ ] Repeat runner with time and parallelism limits
+- [x] Baseline read, write and compare (file reading and writing happens in the adapter, per ADR 0001)
+- [x] Repeat runner with time and parallelism limits
 
 ## Log
 

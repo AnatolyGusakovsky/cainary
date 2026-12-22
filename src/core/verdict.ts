@@ -23,8 +23,11 @@ export interface EvaluateOptions {
   readonly confidence?: number;
   /** Significance level for the regression test, 0.05 by default. */
   readonly alpha?: number;
-  /** Baseline counts for this check, if one has been recorded. */
-  readonly baseline?: Counts;
+  /**
+   * Baseline counts for this check, if one has been recorded. `undefined` is accepted so that a
+   * lookup such as `baseline.tests[id]` can be passed directly.
+   */
+  readonly baseline?: Counts | undefined;
 }
 
 /** How the current results compare with the baseline. */

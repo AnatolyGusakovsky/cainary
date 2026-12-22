@@ -14,6 +14,29 @@ AI features give different answers on every run, so a single green test proves l
 - Provide ready-made checks: JSON schema, required facts, banned content, change-the-input (metamorphic) checks and a vendor-neutral LLM judge.
 - Produce console, JUnit XML and HTML reports for CI.
 
+## Core API preview
+
+The runner-independent core already works. The Playwright integration comes next.
+
+```ts
+import { evaluate, repeat } from 'cainary';
+
+// Ask the support bot the same question 20 times, 4 at a time.
+const results = await repeat(
+  async ({ signal }) => {
+    const answer = await askSupportBot('Can I get a refund after 60 days?', { signal });
+    return answer.includes('90 days');
+  },
+  { runs: 20, concurrency: 4, timeoutMs: 30_000 },
+);
+
+const verdict = evaluate(results, { threshold: 0.9, baseline: { passes: 19, runs: 20 } });
+console.log(verdict.reason);
+// 14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold; regressed from 19/20 (p = 0.046).
+```
+
+`askSupportBot` stands for your own code that calls the AI feature.
+
 ## Design
 
 - [Architecture decisions](docs/adr/README.md)

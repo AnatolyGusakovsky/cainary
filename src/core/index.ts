@@ -5,3 +5,22 @@ export { fisherExactDrop } from './fisher.js';
 export type { Counts } from './fisher.js';
 export { evaluate } from './verdict.js';
 export type { EvaluateOptions, RunResults, Trend, Verdict } from './verdict.js';
+export {
+  BASELINE_FORMAT,
+  BASELINE_VERSION,
+  BaselineError,
+  createBaseline,
+  parseBaseline,
+  serializeBaseline,
+  updateBaseline,
+} from './baseline.js';
+export type { Baseline, BaselineEntry } from './baseline.js';
+export { repeat, RunTimeoutError } from './repeat.js';
+export type {
+  Check,
+  RepeatOptions,
+  RepeatResult,
+  RunContext,
+  RunOutcome,
+  RunRecord,
+} from './repeat.js';
