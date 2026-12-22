@@ -1,0 +1,25 @@
+name: Bug report
+description: Something in Cainary does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: The smallest test file or config that shows the problem.
+      render: ts
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Cainary, @playwright/test and Node.js versions.
+      placeholder: cainary 0.1.0, @playwright/test 1.66.1, Node 22.20
+    validations:
+      required: true

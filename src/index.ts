@@ -1,0 +1,8 @@
+/**
+ * Cainary: statistically reliable tests for AI features.
+ *
+ * The public API is built up phase by phase. See docs/PROGRESS.md.
+ */
+
+/** The package name, exported so consumers and tests can verify the entry point loads. */
+export const packageName = 'cainary';

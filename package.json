@@ -1,0 +1,77 @@
+{
+  "name": "cainary",
+  "version": "0.0.0",
+  "description": "Statistically reliable tests for AI features, as a Playwright Test plugin.",
+  "keywords": [
+    "playwright",
+    "testing",
+    "llm",
+    "ai",
+    "evals",
+    "flaky-tests",
+    "statistics",
+    "regression-testing"
+  ],
+  "license": "Apache-2.0",
+  "author": "Anatoly Gusakovsky",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnatolyGusakovsky/cainary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AnatolyGusakovsky/cainary/issues"
+  },
+  "homepage": "https://github.com/AnatolyGusakovsky/cainary#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run build",
+    "prepublishOnly": "npm run clean && npm run check"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
