@@ -1,0 +1,9 @@
+# Architecture decision records
+
+Each record explains one design choice: the context, the decision and its consequences. Records are numbered and never rewritten. A later record can supersede an earlier one.
+
+| No.                                 | Title                                      | Status   |
+| ----------------------------------- | ------------------------------------------ | -------- |
+| [0001](0001-architecture.md)        | Core engine independent of the test runner | Accepted |
+| [0002](0002-tooling.md)             | Tooling and package format                 | Accepted |
+| [0003](0003-statistical-methods.md) | Statistical methods                        | Proposed |
