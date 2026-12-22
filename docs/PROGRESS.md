@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 0: Foundations.** Pull request open, waiting for review.
+**Phase 1: Core engine.** Phase 0 is waiting for review in [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1). The statistics core is stacked on it.
 
 ## Phase 0: Foundations
 
@@ -20,15 +20,16 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Phase 1: Core engine
 
-- [ ] Pass rate and Wilson interval
-- [ ] pass^k estimator
-- [ ] Fisher's exact test for regressions
-- [ ] Verdicts (pass, fail, flaky, regressed, noise) with plain-language reasons
+- [x] Pass rate and Wilson interval
+- [x] pass^k estimator
+- [x] Fisher's exact test for regressions
+- [x] Verdicts (pass, fail, flaky, regressed, noise) with plain-language reasons
 - [ ] Baseline read, write and compare
 - [ ] Repeat runner with time and parallelism limits
 
 ## Log
 
-| Date       | Work                                          | Pull request        |
-| ---------- | --------------------------------------------- | ------------------- |
-| 2026-12-22 | Initial commit on `main`, Phase 0 foundations | Phase 0 foundations |
+| Date       | Work                                          | Pull request                                              |
+| ---------- | --------------------------------------------- | --------------------------------------------------------- |
+| 2026-12-22 | Initial commit on `main`, Phase 0 foundations | [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1) |
+| 2026-12-22 | Statistics core and verdicts                  | Statistics core                                           |

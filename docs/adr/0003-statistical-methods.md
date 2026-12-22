@@ -1,6 +1,6 @@
 # 0003. Statistical methods
 
-- Status: Proposed (to be accepted with the Phase 1 core engine)
+- Status: Proposed (implemented in `src/core/`; accepted when that pull request is merged)
 - Date: 2026-12-22
 
 ## Context
@@ -23,4 +23,6 @@ Typical AI test suites repeat each check only 5 to 20 times, because every run c
 ## Consequences
 
 - With many tests, some will look regressed by chance (at 0.05, about 1 in 20 unchanged tests). The reporter will show this caveat. A suite-level correction, such as Holm–Bonferroni, is a candidate for a later record.
-- Each method is checked in unit tests against published or independently computed reference values.
+- Each method is checked in unit tests against published or independently computed reference values: Newcombe (1998) for the Wilson interval, Fisher's tea-tasting example and exact binomial sums for Fisher's test, and Abramowitz and Stegun for the normal quantiles.
+- The normal quantile used by the Wilson interval comes from Acklam's rational approximation (relative error below 1.15e-9), so the core needs no statistics library.
+- A threshold of exactly 1 is allowed and means "every scored run must pass".

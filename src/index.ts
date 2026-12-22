@@ -6,3 +6,5 @@
 
 /** The package name, exported so consumers and tests can verify the entry point loads. */
 export const packageName = 'cainary';
+
+export * from './core/index.js';
