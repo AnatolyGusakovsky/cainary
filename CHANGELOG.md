@@ -8,3 +8,5 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Project foundations: TypeScript build, tests with coverage gates, linting, formatting, CI on Node 20, 22 and 24, contribution guide, code of conduct, security policy and the first architecture decision records.
 - Statistics core: pass rate, Wilson score interval, pass^k, one-sided Fisher's exact test, and `evaluate()`, which turns repeated results into a verdict with a plain-language reason.
+- `repeat()`: runs a check N times with a concurrency limit, a per-run timeout (with an `AbortSignal`), an overall time budget and a hook for counting infrastructure errors separately.
+- Baseline file support: `parseBaseline()`, `serializeBaseline()`, `createBaseline()` and `updateBaseline()`, following the version 1 format.

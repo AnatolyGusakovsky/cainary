@@ -41,5 +41,5 @@ The Playwright adapter uses the test's title path joined with `>`, for example `
 
 - Readers must reject a file whose `format` is not `"cainary-baseline"`, or whose `version` is higher than they support.
 - Readers must ignore unknown fields, so that later minor additions stay compatible.
-- Writers sort `tests` keys alphabetically and use 2-space indentation, so diffs stay small and reviewable.
+- Writers sort `tests` keys by UTF-16 code unit order (the default `Array.prototype.sort` order in JavaScript), use 2-space indentation and end the file with a newline, so diffs stay small and reviewable.
 - A baseline is only updated on purpose, through an explicit command or option, never as a side effect of a normal run.
