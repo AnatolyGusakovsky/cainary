@@ -14,28 +14,68 @@ AI features give different answers on every run, so a single green test proves l
 - Provide ready-made checks: JSON schema, required facts, banned content, change-the-input (metamorphic) checks and a vendor-neutral LLM judge.
 - Produce console, JUnit XML and HTML reports for CI.
 
-## Core API preview
+## Usage
 
-The runner-independent core already works. The Playwright integration comes next.
+> Not on npm yet. These examples show the API as it works on `main`.
+
+Wrap an AI check in `reliably` inside any Playwright test:
 
 ```ts
-import { evaluate, repeat } from 'cainary';
+import { expect, test } from '@playwright/test';
+import { reliably } from 'cainary/playwright';
 
-// Ask the support bot the same question 20 times, 4 at a time.
-const results = await repeat(
-  async ({ signal }) => {
-    const answer = await askSupportBot('Can I get a refund after 60 days?', { signal });
-    return answer.includes('90 days');
-  },
-  { runs: 20, concurrency: 4, timeoutMs: 30_000 },
-);
-
-const verdict = evaluate(results, { threshold: 0.9, baseline: { passes: 19, runs: 20 } });
-console.log(verdict.reason);
-// 14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold; regressed from 19/20 (p = 0.046).
+test('support bot states the refund rule', async ({ request }) => {
+  await reliably(
+    async ({ signal }) => {
+      const answer = await askSupportBot(request, 'Can I get a refund after 60 days?', { signal });
+      expect(answer).toContain('90 days');
+    },
+    { runs: 20, threshold: 0.9, concurrency: 4, timeoutMs: 30_000 },
+  );
+});
 ```
 
-`askSupportBot` stands for your own code that calls the AI feature.
+`askSupportBot` stands for your own code that calls the AI feature. The check runs 20 times. It passes when it returns nothing or `true`, and fails when it returns `false` or an `expect` throws. Use plain `expect`, not `expect.soft`. The test fails unless at least 90% of runs pass, and the reason shows in the report:
+
+```
+14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold.
+```
+
+### Baselines: tell regressions from noise
+
+Add the reporter to `playwright.config.ts`:
+
+```ts
+export default defineConfig({
+  reporter: [['list'], ['cainary/reporter']],
+});
+```
+
+Record a baseline on a known-good version and commit `cainary-baseline.json`:
+
+```sh
+CAINARY_UPDATE_BASELINE=1 npx playwright test
+```
+
+From then on, each check is compared with its baseline. A test fails when its pass rate dropped by more than chance explains (one-sided Fisher's exact test, 5% level), even if it is still above the threshold. A small dip is reported as noise. Detecting a drop needs enough runs: 20 runs cannot reliably tell 90% from 70%, but 40 can.
+
+### Options
+
+| Option                | Default                 | Meaning                                                                    |
+| --------------------- | ----------------------- | -------------------------------------------------------------------------- |
+| `threshold`           | required                | Minimum pass rate, for example `0.9`. `1` means every run must pass.       |
+| `runs`                | `10`                    | Number of runs.                                                            |
+| `concurrency`         | `1`                     | Runs in flight at once.                                                    |
+| `timeoutMs`           | none                    | Per-run limit. A timed-out run counts as errored and aborts `signal`.      |
+| `budgetMs`            | none                    | Overall limit. Runs that have not started when it ends are skipped.        |
+| `classifyError`       | every throw is a fail   | Return `'error'` for infrastructure errors, which leave the pass rate out. |
+| `strict`              | `false`                 | Require the lower bound of the 95% interval to meet the threshold.         |
+| `failOnRegression`    | `true`                  | Fail on a significant drop against the baseline.                           |
+| `name`                | none                    | Names a check when one test calls `reliably` more than once.               |
+| `baselinePath`        | `cainary-baseline.json` | Relative to the config file. Also settable with `CAINARY_BASELINE`.        |
+| `confidence`, `alpha` | `0.95`, `0.05`          | Interval confidence and significance level.                                |
+
+The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported from `cainary` for use outside Playwright.
 
 ## Design
 

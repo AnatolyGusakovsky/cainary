@@ -10,3 +10,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Statistics core: pass rate, Wilson score interval, pass^k, one-sided Fisher's exact test, and `evaluate()`, which turns repeated results into a verdict with a plain-language reason.
 - `repeat()`: runs a check N times with a concurrency limit, a per-run timeout (with an `AbortSignal`), an overall time budget and a hook for counting infrastructure errors separately.
 - Baseline file support: `parseBaseline()`, `serializeBaseline()`, `createBaseline()` and `updateBaseline()`, following the version 1 format.
+- Playwright integration: `reliably()` from `cainary/playwright` runs an AI check N times inside a test, fails on the threshold or on a significant regression, and annotates the test with the reason.
+- `cainary/reporter`: prints a summary of all checks and records the baseline when `CAINARY_UPDATE_BASELINE=1` is set.
+- End-to-end tests that run the real Playwright runner against the packed package, in both an ES module and a CommonJS project.
