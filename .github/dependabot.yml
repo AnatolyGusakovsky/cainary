@@ -8,8 +8,8 @@ updates:
       dev-dependencies:
         dependency-type: development
     ignore:
-      # Types must match the oldest supported Node.js version (see "engines"),
-      # so the code cannot use APIs that Node 20 lacks.
+      # Major @types/node updates add types for APIs that the supported Node.js
+      # versions (see "engines") lack. Bump the major on purpose, not automatically.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
