@@ -1,6 +1,6 @@
 # 0003. Statistical methods
 
-- Status: Proposed (implemented in `src/core/`; accepted when that pull request is merged)
+- Status: Accepted (implemented in `src/core/`, merged in #2)
 - Date: 2026-12-22
 
 ## Context

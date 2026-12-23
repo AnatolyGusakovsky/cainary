@@ -1,0 +1,103 @@
+import { execFile, execFileSync } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { parseBaseline } from '../../src/core/baseline.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+
+const workDirs: string[] = [];
+
+interface Run {
+  code: number;
+  output: string;
+}
+
+let tarball = '';
+
+beforeAll(async () => {
+  // Pack the built package exactly as npm would publish it.
+  const packDir = await mkdtemp(join(tmpdir(), 'cainary-pack-'));
+  workDirs.push(packDir);
+  const name = execFileSync('npm', ['pack', '--silent', '--pack-destination', packDir], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+  tarball = join(packDir, name);
+});
+
+/**
+ * Copies a fixture project to a temporary folder and installs the packed `cainary` into its
+ * node_modules, next to links to this repository's Playwright packages.
+ */
+async function project(name: string): Promise<string> {
+  const dir = await mkdtemp(join(tmpdir(), `cainary-e2e-${name}-`));
+  workDirs.push(dir);
+  await cp(join(root, 'test', 'e2e', 'fixtures', name), dir, { recursive: true });
+  const modules = join(dir, 'node_modules');
+  await mkdir(join(modules, '@playwright'), { recursive: true });
+  for (const pkg of ['@playwright/test', 'playwright', 'playwright-core']) {
+    await symlink(join(root, 'node_modules', pkg), join(modules, pkg), 'dir');
+  }
+  const target = join(modules, 'cainary');
+  await mkdir(target);
+  execFileSync('tar', ['-xzf', tarball, '-C', target, '--strip-components=1']);
+  return dir;
+}
+
+function playwright(dir: string, env: Record<string, string> = {}): Promise<Run> {
+  return new Promise((done) => {
+    execFile(
+      process.execPath,
+      [join(dir, 'node_modules', '@playwright', 'test', 'cli.js'), 'test'],
+      { cwd: dir, env: { ...process.env, CI: '', FORCE_COLOR: '0', ...env } },
+      (error, stdout, stderr) => {
+        done({ code: error === null ? 0 : Number(error.code ?? 1), output: stdout + stderr });
+      },
+    );
+  });
+}
+
+afterAll(async () => {
+  await Promise.all(workDirs.map((dir) => rm(dir, { recursive: true, force: true })));
+});
+
+describe('Playwright integration', () => {
+  it('records a baseline, passes against it, then catches a regression', async () => {
+    const dir = await project('esm');
+
+    const record = await playwright(dir, { CAINARY_UPDATE_BASELINE: '1' });
+    expect(record.output).toContain('2 passed');
+    expect(record.output).toContain('Cainary: 2 checks, 2 passed, 0 failed, 0 regressed, 1 flaky');
+    expect(record.output).toContain('recorded 2 checks in');
+    expect(record.code).toBe(0);
+
+    const baseline = parseBaseline(await readFile(join(dir, 'cainary-baseline.json'), 'utf8'));
+    expect(baseline.tests['bot.spec.ts > support bot > states the refund rule']).toMatchObject({
+      passes: 36,
+      runs: 40,
+      errors: 0,
+    });
+
+    const steady = await playwright(dir);
+    expect(steady.code).toBe(0);
+    expect(steady.output).toContain('Cainary: 2 checks, 2 passed, 0 failed, 0 regressed');
+
+    // Quality drops from 90% to 70%: still above the 60% threshold, but a significant drop.
+    const worse = await playwright(dir, { FAKE_BOT_QUALITY: '0.7' });
+    expect(worse.code).not.toBe(0);
+    expect(worse.output).toContain('ReliabilityError');
+    expect(worse.output).toContain('Regression: 28/40 passed');
+    expect(worse.output).toContain('1 regressed');
+  });
+
+  it('works when the consumer project is CommonJS', async () => {
+    const dir = await project('cjs');
+    const run = await playwright(dir);
+    expect(run.output).toContain('1 passed');
+    expect(run.output).toContain('Cainary: 1 check, 1 passed');
+    expect(run.code).toBe(0);
+  });
+});
