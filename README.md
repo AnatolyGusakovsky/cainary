@@ -41,6 +41,35 @@ test('support bot states the refund rule', async ({ request }) => {
 14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold.
 ```
 
+### Ready-made checks
+
+```ts
+import { forbidContent, reliably, requireFacts, requireJson } from 'cainary/playwright';
+
+await reliably(
+  async () => {
+    const answer = await askSupportBot('Can I get a refund after 60 days?');
+    requireFacts(answer, ['90 days', /full refund/i]);
+    forbidContent(answer, ['guaranteed', /\$\d+/]);
+  },
+  { runs: 20, threshold: 0.9 },
+);
+
+await reliably(
+  async () => {
+    const order = requireJson(await extractOrder(email), OrderSchema); // e.g. a Zod schema
+    expect(order.items.length).toBeGreaterThan(0);
+  },
+  { runs: 10, threshold: 1 },
+);
+```
+
+- `requireFacts(text, facts)`: every phrase or pattern must appear. Phrases ignore case, extra whitespace and curly quotes.
+- `forbidContent(text, patterns)`: none may appear.
+- `requireJson(text, validator?)`: parses JSON even inside a Markdown code fence or between sentences, and validates it with a function or any schema with `safeParse`, such as Zod. It returns the parsed value.
+
+Each throws a `CheckFailure` with a readable message. They work outside Playwright too, from `cainary`.
+
 ### Baselines: tell regressions from noise
 
 Add the reporter to `playwright.config.ts`:

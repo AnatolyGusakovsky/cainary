@@ -29,3 +29,5 @@ export type { Verdict } from '../core/verdict.js';
 export function reliably(check: Check, options: ReliablyOptions): Promise<Verdict> {
   return runReliably(test.info(), check, options);
 }
+export { CheckFailure, forbidContent, requireFacts, requireJson } from '../checks/index.js';
+export type { MatchOptions, Pattern, Validator } from '../checks/index.js';

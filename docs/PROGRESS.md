@@ -39,7 +39,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Phase 4: Checks, demos and docs
 
-- [ ] Check helpers: JSON schema, required facts, banned content
+- [x] Check helpers: JSON (with any `safeParse` schema), required facts, banned content
 - [ ] Metamorphic checks (same meaning, different wording)
 - [ ] Vendor-neutral LLM judge helper
 - [ ] Demo suites based on public AI failures
@@ -54,4 +54,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-22 | Repeat runner and baseline file support       | [#3](https://github.com/AnatolyGusakovsky/cainary/pull/3) |
 | 2026-12-23 | Dependabot: keep `@types/node` major pinned   | [#5](https://github.com/AnatolyGusakovsky/cainary/pull/5) |
 | 2026-12-23 | Playwright integration and reporter           | [#6](https://github.com/AnatolyGusakovsky/cainary/pull/6) |
-| 2026-12-24 | JSON report and GitHub job summary            | Reports                                                   |
+| 2026-12-24 | JSON report and GitHub job summary            | [#7](https://github.com/AnatolyGusakovsky/cainary/pull/7) |
+| 2026-12-24 | Check helpers                                 | Check helpers                                             |
