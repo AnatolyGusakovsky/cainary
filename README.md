@@ -38,8 +38,10 @@ test('support bot states the refund rule', async ({ request }) => {
 `askSupportBot` stands for your own code that calls the AI feature. The check runs 20 times. It passes when it returns nothing or `true`, and fails when it returns `false` or an `expect` throws. Use plain `expect`, not `expect.soft`. The test fails unless at least 90% of runs pass, and the reason shows in the report:
 
 ```
-14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold.
+14/20 passed (70%, 95% CI 48%–85%); below the 90% threshold. Failures: Missing "90 days" (5×); expect(received).toContain(expected) // indexOf (1×).
 ```
+
+The reason lists the three most common failure messages, so you see why runs failed, not only how often.
 
 ### Ready-made checks
 

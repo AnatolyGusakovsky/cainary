@@ -92,7 +92,7 @@ describe('Playwright integration', () => {
     // Playwright's own JUnit reporter carries the verdict as a test property.
     const junit = await readFile(join(dir, 'results', 'junit.xml'), 'utf8');
     expect(junit).toContain(
-      '<property name="cainary" value="36/40 passed (90%, 95% CI 77%–96%); meets the 60% threshold.">',
+      '<property name="cainary" value="36/40 passed (90%, 95% CI 77%–96%); meets the 60% threshold. Failures: ',
     );
     const report = JSON.parse(await readFile(join(dir, 'results', 'cainary.json'), 'utf8')) as {
       totals: { checks: number };
@@ -109,6 +109,8 @@ describe('Playwright integration', () => {
     expect(worse.code).not.toBe(0);
     expect(worse.output).toContain('ReliabilityError');
     expect(worse.output).toContain('Regression: 28/40 passed');
+    // The error says why runs failed, not only how often.
+    expect(worse.output).toMatch(/Failures: expect\(received\)\.toContain\(expected\)[^(]*\(12×\)/);
     expect(worse.output).toContain('1 regressed');
   });
 

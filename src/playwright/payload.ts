@@ -1,3 +1,4 @@
+import type { FailureSummary } from '../core/failures.js';
 import type { RepeatResult } from '../core/repeat.js';
 import type { Verdict } from '../core/verdict.js';
 
@@ -13,6 +14,8 @@ export interface CheckPayload {
   readonly baselinePath: string;
   /** True when the run was asked to record a new baseline. */
   readonly update: boolean;
+  /** The most common failure messages, most frequent first. Absent in payloads from older versions. */
+  readonly failures?: readonly FailureSummary[];
   readonly results: Pick<RepeatResult, 'passes' | 'runs' | 'errors' | 'skipped'>;
   readonly verdict: Omit<Verdict, 'interval'> & {
     readonly interval: { readonly lower: number; readonly upper: number } | undefined;

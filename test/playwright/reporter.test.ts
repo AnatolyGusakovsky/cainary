@@ -181,6 +181,7 @@ describe('reports', () => {
       errors: 0,
       skipped: 0,
       reason: 'a reason',
+      failures: [],
     });
   });
 
