@@ -52,7 +52,10 @@ function playwright(dir: string, env: Record<string, string> = {}): Promise<Run>
     execFile(
       process.execPath,
       [join(dir, 'node_modules', '@playwright', 'test', 'cli.js'), 'test'],
-      { cwd: dir, env: { ...process.env, CI: '', FORCE_COLOR: '0', ...env } },
+      {
+        cwd: dir,
+        env: { ...process.env, CI: '', FORCE_COLOR: '0', GITHUB_STEP_SUMMARY: '', ...env },
+      },
       (error, stdout, stderr) => {
         done({ code: error === null ? 0 : Number(error.code ?? 1), output: stdout + stderr });
       },
@@ -81,9 +84,25 @@ describe('Playwright integration', () => {
       errors: 0,
     });
 
-    const steady = await playwright(dir);
+    const summaryFile = join(dir, 'step-summary.md');
+    const steady = await playwright(dir, { GITHUB_STEP_SUMMARY: summaryFile });
     expect(steady.code).toBe(0);
     expect(steady.output).toContain('Cainary: 2 checks, 2 passed, 0 failed, 0 regressed');
+
+    // Playwright's own JUnit reporter carries the verdict as a test property.
+    const junit = await readFile(join(dir, 'results', 'junit.xml'), 'utf8');
+    expect(junit).toContain(
+      '<property name="cainary" value="36/40 passed (90%, 95% CI 77%–96%); meets the 60% threshold.">',
+    );
+    const report = JSON.parse(await readFile(join(dir, 'results', 'cainary.json'), 'utf8')) as {
+      totals: { checks: number };
+      checks: { id: string; trend: string }[];
+    };
+    expect(report.totals.checks).toBe(2);
+    expect(report.checks.map((c) => c.trend)).toEqual(['steady', 'steady']);
+    expect(await readFile(summaryFile, 'utf8')).toContain(
+      '| bot.spec.ts > support bot > states the refund rule | ⚠️ passed, flaky | 36/40 |',
+    );
 
     // Quality drops from 90% to 70%: still above the 60% threshold, but a significant drop.
     const worse = await playwright(dir, { FAKE_BOT_QUALITY: '0.7' });

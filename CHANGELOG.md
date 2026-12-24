@@ -13,3 +13,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Playwright integration: `reliably()` from `cainary/playwright` runs an AI check N times inside a test, fails on the threshold or on a significant regression, and annotates the test with the reason.
 - `cainary/reporter`: prints a summary of all checks and records the baseline when `CAINARY_UPDATE_BASELINE=1` is set.
 - End-to-end tests that run the real Playwright runner against the packed package, in both an ES module and a CommonJS project.
+- Reporter `outputFile` option: a versioned JSON report of every check.
+- Reporter GitHub Actions job summary: a Markdown table of results, failed and regressed checks first.

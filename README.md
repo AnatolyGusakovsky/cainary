@@ -59,6 +59,13 @@ CAINARY_UPDATE_BASELINE=1 npx playwright test
 
 From then on, each check is compared with its baseline. A test fails when its pass rate dropped by more than chance explains (one-sided Fisher's exact test, 5% level), even if it is still above the threshold. A small dip is reported as noise. Detecting a drop needs enough runs: 20 runs cannot reliably tell 90% from 70%, but 40 can.
 
+### Reports
+
+- **Console:** `cainary/reporter` prints a summary at the end of the run, listing failed, regressed and flaky checks.
+- **JUnit and HTML:** keep using Playwright's own `junit` and `html` reporters. Each check's verdict appears as a `cainary` property in the JUnit XML and as an annotation in the HTML report.
+- **JSON:** `['cainary/reporter', { outputFile: 'results/cainary.json' }]` writes every check's numbers for dashboards and scripts.
+- **GitHub Actions:** the reporter adds a results table to the job summary automatically. Pass `githubSummary: false` to turn it off.
+
 ### Options
 
 | Option                | Default                 | Meaning                                                                    |
