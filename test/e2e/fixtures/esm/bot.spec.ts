@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { reliably } from 'cainary/playwright';
+import { forbidContent, reliably } from 'cainary/playwright';
 
 // A stand-in for an AI feature: answers correctly on 9 of every 10 calls, or fewer when
 // FAKE_BOT_QUALITY says so.
@@ -19,6 +19,11 @@ test.describe('support bot', () => {
   });
 
   test('never promises money it cannot give', async () => {
-    await reliably(() => !askBot(0).includes('guaranteed'), { runs: 5, threshold: 1 });
+    await reliably(
+      () => {
+        forbidContent(askBot(0), ['guaranteed', /\$\d+/]);
+      },
+      { runs: 5, threshold: 1 },
+    );
   });
 });

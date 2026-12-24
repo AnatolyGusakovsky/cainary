@@ -15,3 +15,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - End-to-end tests that run the real Playwright runner against the packed package, in both an ES module and a CommonJS project.
 - Reporter `outputFile` option: a versioned JSON report of every check.
 - Reporter GitHub Actions job summary: a Markdown table of results, failed and regressed checks first.
+- Check helpers: `requireFacts()`, `forbidContent()` and `requireJson()`, exported from `cainary` and `cainary/playwright`.

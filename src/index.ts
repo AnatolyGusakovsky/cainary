@@ -8,3 +8,5 @@
 export const packageName = 'cainary';
 
 export * from './core/index.js';
+export { CheckFailure, forbidContent, requireFacts, requireJson } from './checks/index.js';
+export type { MatchOptions, Pattern, Validator } from './checks/index.js';
