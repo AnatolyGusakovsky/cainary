@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 3: Playwright plugin and reports.** Phases 0 and 1 are merged. Phase 2 (promptfoo) was dropped. The Playwright integration and console summary are done; JUnit and HTML output are next.
+**Phase 4: Checks, demos and docs.** Phases 0, 1 and 3 are done. Phase 2 (promptfoo) was dropped. Next: ready-made check helpers, then demo suites based on public AI failures.
 
 ## Phase 0: Foundations
 
@@ -34,8 +34,16 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Baseline file reading in workers, atomic writes, `CAINARY_UPDATE_BASELINE` mode
 - [x] `cainary/reporter` with a console summary and baseline recording
 - [x] End-to-end tests with the real Playwright runner (ES module and CommonJS projects)
-- [ ] JUnit XML output with per-check pass rates
-- [ ] HTML report section
+- [x] JUnit XML and HTML: verdicts carried by Playwright's own reporters (ADR 0005)
+- [x] JSON report and GitHub Actions job summary
+
+## Phase 4: Checks, demos and docs
+
+- [ ] Check helpers: JSON schema, required facts, banned content
+- [ ] Metamorphic checks (same meaning, different wording)
+- [ ] Vendor-neutral LLM judge helper
+- [ ] Demo suites based on public AI failures
+- [ ] Guide: choosing the number of runs
 
 ## Log
 
@@ -45,4 +53,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-22 | Statistics core and verdicts                  | [#2](https://github.com/AnatolyGusakovsky/cainary/pull/2) |
 | 2026-12-22 | Repeat runner and baseline file support       | [#3](https://github.com/AnatolyGusakovsky/cainary/pull/3) |
 | 2026-12-23 | Dependabot: keep `@types/node` major pinned   | [#5](https://github.com/AnatolyGusakovsky/cainary/pull/5) |
-| 2026-12-23 | Playwright integration and reporter           | Playwright integration                                    |
+| 2026-12-23 | Playwright integration and reporter           | [#6](https://github.com/AnatolyGusakovsky/cainary/pull/6) |
+| 2026-12-24 | JSON report and GitHub job summary            | Reports                                                   |

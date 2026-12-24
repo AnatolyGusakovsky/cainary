@@ -1,14 +1,30 @@
-import type { Reporter, TestCase, TestResult } from '@playwright/test/reporter';
+import { appendFile, mkdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import type { FullConfig, Reporter, TestCase, TestResult } from '@playwright/test/reporter';
 import { createBaseline, updateBaseline } from '../core/baseline.js';
 import type { RunResults } from '../core/verdict.js';
 import { readBaselineFile, writeBaselineFile } from '../playwright/files.js';
 import { ATTACHMENT_NAME, parsePayload } from '../playwright/payload.js';
 import type { CheckPayload } from '../playwright/payload.js';
+import { summarize, toMarkdown, toReport } from './format.js';
+
+export { summarize, toMarkdown, toReport, totals } from './format.js';
+export type { Report, ReportCheck, Totals } from './format.js';
 
 /** Options for the Cainary reporter. */
 export interface CainaryReporterOptions {
   /** Where to print the summary. Defaults to standard output. */
   readonly write?: (text: string) => void;
+  /**
+   * Path of a JSON report to write, relative to the Playwright config file. Off by default.
+   * The format is described by the exported `Report` type.
+   */
+  readonly outputFile?: string;
+  /**
+   * File to append a Markdown summary to. Defaults to `GITHUB_STEP_SUMMARY`, which GitHub Actions
+   * sets, so the summary appears on the job's page. Set to `false` to turn it off.
+   */
+  readonly githubSummary?: string | false;
 }
 
 /**
@@ -18,19 +34,29 @@ export interface CainaryReporterOptions {
  */
 export default class CainaryReporter implements Reporter {
   private readonly write: (text: string) => void;
+  private readonly outputFile: string | undefined;
+  private readonly githubSummary: string | undefined;
+  private configDir = process.cwd();
   /** Latest payload per check ID; a retry replaces the earlier attempt. */
   private readonly checks = new Map<string, CheckPayload>();
 
   constructor(options: CainaryReporterOptions = {}) {
     this.write = options.write ?? ((text) => process.stdout.write(text));
+    this.outputFile = options.outputFile;
+    const summary = options.githubSummary ?? process.env['GITHUB_STEP_SUMMARY'];
+    this.githubSummary = summary === false || summary === '' ? undefined : summary;
   }
 
   printsToStdio(): boolean {
     return false;
   }
 
-  onBegin(): void {
+  onBegin(config?: FullConfig): void {
     this.checks.clear();
+    if (config !== undefined) {
+      this.configDir =
+        config.configFile === undefined ? config.rootDir : dirname(config.configFile);
+    }
   }
 
   onTestEnd(_test: TestCase, result: TestResult): void {
@@ -50,6 +76,14 @@ export default class CainaryReporter implements Reporter {
     }
     const payloads = [...this.checks.values()].sort((a, b) => a.id.localeCompare(b.id));
     this.write(summarize(payloads));
+    if (this.outputFile !== undefined) {
+      const path = resolve(this.configDir, this.outputFile);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, `${JSON.stringify(toReport(payloads), null, 2)}\n`, 'utf8');
+    }
+    if (this.githubSummary !== undefined) {
+      await appendFile(this.githubSummary, toMarkdown(payloads), 'utf8');
+    }
     await this.updateBaselines(payloads.filter((payload) => payload.update));
   }
 
@@ -67,38 +101,4 @@ export default class CainaryReporter implements Reporter {
       this.write(`Cainary: recorded ${String(count)} check${count === 1 ? '' : 's'} in ${path}\n`);
     }
   }
-}
-
-/** Formats the end-of-run summary. Exported for tests. */
-export function summarize(payloads: readonly CheckPayload[]): string {
-  const failed = payloads.filter((p) => p.verdict.status === 'fail');
-  const regressed = payloads.filter((p) => p.verdict.trend === 'regressed');
-  const flaky = payloads.filter((p) => p.verdict.flaky);
-  const lines = [
-    '',
-    `Cainary: ${String(payloads.length)} check${payloads.length === 1 ? '' : 's'}, ` +
-      `${String(payloads.length - failed.length)} passed, ${String(failed.length)} failed, ` +
-      `${String(regressed.length)} regressed, ${String(flaky.length)} flaky`,
-  ];
-  const section = (title: string, items: readonly CheckPayload[]): void => {
-    if (items.length > 0) {
-      lines.push(`  ${title}:`);
-      for (const item of items) {
-        lines.push(`    ${item.id}: ${item.verdict.reason}`);
-      }
-    }
-  };
-  section('Failed', failed);
-  section(
-    'Regressed',
-    regressed.filter((p) => p.verdict.status !== 'fail'),
-  );
-  section(
-    'Flaky',
-    flaky.filter((p) => p.verdict.status !== 'fail' && p.verdict.trend !== 'regressed'),
-  );
-  if (regressed.length > 0 && payloads.length >= 20) {
-    lines.push('  Note: with many checks, a few may be flagged as regressed by chance alone.');
-  }
-  return `${lines.join('\n')}\n`;
 }
