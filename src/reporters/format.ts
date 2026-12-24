@@ -1,3 +1,4 @@
+import type { FailureSummary } from '../core/failures.js';
 import type { CheckPayload } from '../playwright/payload.js';
 
 /** Counts of check outcomes in one run. */
@@ -84,6 +85,8 @@ export interface ReportCheck {
   readonly errors: number;
   readonly skipped: number;
   readonly reason: string;
+  /** The most common failure messages, most frequent first. */
+  readonly failures: readonly FailureSummary[];
 }
 
 /** The JSON report written by `cainary/reporter` when `outputFile` is set. Version 1. */
@@ -102,7 +105,7 @@ export function toReport(payloads: readonly CheckPayload[], now: Date = new Date
     version: 1,
     createdAt: now.toISOString(),
     totals: totals(payloads),
-    checks: payloads.map(({ id, results, verdict }) => ({
+    checks: payloads.map(({ id, results, verdict, failures = [] }) => ({
       id,
       status: verdict.status,
       trend: verdict.trend,
@@ -115,6 +118,7 @@ export function toReport(payloads: readonly CheckPayload[], now: Date = new Date
       errors: results.errors,
       skipped: results.skipped,
       reason: verdict.reason,
+      failures,
     })),
   };
 }

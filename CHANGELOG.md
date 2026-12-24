@@ -16,3 +16,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - Reporter `outputFile` option: a versioned JSON report of every check.
 - Reporter GitHub Actions job summary: a Markdown table of results, failed and regressed checks first.
 - Check helpers: `requireFacts()`, `forbidContent()` and `requireJson()`, exported from `cainary` and `cainary/playwright`.
+- Failure reasons: each verdict lists the three most common failure messages with counts, in the test error, the annotation, the console summary and the JSON report (`failures`). `summarizeFailures()` is exported from `cainary`.

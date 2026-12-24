@@ -24,3 +24,5 @@ export type {
   RunOutcome,
   RunRecord,
 } from './repeat.js';
+export { describeFailures, failureMessage, summarizeFailures } from './failures.js';
+export type { FailureSummary } from './failures.js';

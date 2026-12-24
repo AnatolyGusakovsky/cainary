@@ -1,6 +1,7 @@
 import { dirname, resolve } from 'node:path';
 import type { TestInfo } from '@playwright/test';
 import type { Baseline } from '../core/baseline.js';
+import { describeFailures, summarizeFailures } from '../core/failures.js';
 import { repeat } from '../core/repeat.js';
 import type { Check, RepeatOptions } from '../core/repeat.js';
 import { evaluate } from '../core/verdict.js';
@@ -142,7 +143,9 @@ export async function runReliably(
     results.skipped === 0
       ? ''
       : ` ${String(results.skipped)} run${results.skipped === 1 ? '' : 's'} skipped: time budget spent.`;
-  const reason = `${verdict.reason}${skippedNote}`;
+  const failures = summarizeFailures(results.records);
+  const failureNote = failures.length === 0 ? '' : ` ${describeFailures(failures)}`;
+  const reason = `${verdict.reason}${skippedNote}${failureNote}`;
   const label = name === undefined ? '' : `${name}: `;
   info.annotations.push({ type: 'cainary', description: `${label}${reason}` });
 
@@ -151,6 +154,7 @@ export async function runReliably(
     id,
     baselinePath: absoluteBaseline,
     update,
+    failures,
     results: {
       passes: results.passes,
       runs: results.runs,

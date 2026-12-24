@@ -49,7 +49,8 @@ describe('runReliably', () => {
     expect(info.annotations).toEqual([
       {
         type: 'cainary',
-        description: '9/10 passed (90%, 95% CI 60%–98%); meets the 80% threshold.',
+        description:
+          '9/10 passed (90%, 95% CI 60%–98%); meets the 80% threshold. Failures: returned false (1×).',
       },
     ]);
     const payload = parsePayload(info.attachments[0]?.body ?? '');
@@ -58,6 +59,7 @@ describe('runReliably', () => {
       baselinePath: join(dir, 'cainary-baseline.json'),
       update: false,
       results: { passes: 9, runs: 10, errors: 0, skipped: 0 },
+      failures: [{ message: 'returned false', outcome: 'fail', count: 1 }],
       verdict: { status: 'pass', trend: 'no-baseline' },
     });
     expect(info.attachments[0]?.contentType).toBe('application/json');
@@ -185,7 +187,9 @@ describe('runReliably', () => {
     expect(peak).toBe(2);
     expect(verdict.status).toBe('fail');
     expect(verdict.reason).toContain('No scored runs');
-    expect(info.annotations[0]?.description).toMatch(/\d runs skipped: time budget spent\.$/);
+    expect(info.annotations[0]?.description).toMatch(
+      /\d runs skipped: time budget spent\. Failures: rate limited \(\d×, errored\)\.$/,
+    );
   });
 
   it('fails loudly on an invalid baseline file', async () => {
