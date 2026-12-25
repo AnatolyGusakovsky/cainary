@@ -16,6 +16,12 @@ export interface ReliablyOptions
   /** How many times to run the check. Defaults to 10. */
   readonly runs?: number;
   /**
+   * How many times to run the check when recording a baseline (`CAINARY_UPDATE_BASELINE=1`).
+   * Baselines are recorded rarely, so a larger number here makes later regressions much easier
+   * to detect at little cost. Defaults to `runs`. See docs/choosing-runs.md.
+   */
+  readonly baselineRuns?: number;
+  /**
    * Name of this check within the test. Needed only when one test calls `reliably` more than
    * once and you want stable baseline entries that survive reordering. Without it, the second and
    * later calls are numbered (`#2`, `#3`, ...).
@@ -93,6 +99,7 @@ export async function runReliably(
 ): Promise<Verdict> {
   const {
     runs = DEFAULT_RUNS,
+    baselineRuns,
     name,
     baselinePath = env.CAINARY_BASELINE ?? DEFAULT_BASELINE,
     failOnRegression = true,
@@ -125,7 +132,7 @@ export async function runReliably(
   }
 
   const results = await repeat(check, {
-    runs,
+    runs: update ? (baselineRuns ?? runs) : runs,
     ...(concurrency === undefined ? {} : { concurrency }),
     ...(timeoutMs === undefined ? {} : { timeoutMs }),
     ...(budgetMs === undefined ? {} : { budgetMs }),

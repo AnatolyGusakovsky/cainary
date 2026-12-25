@@ -140,6 +140,22 @@ describe('runReliably', () => {
     expect(parsePayload(info.attachments[0]?.body ?? '')?.update).toBe(true);
   });
 
+  it('uses baselineRuns only when recording a baseline', async () => {
+    const dir = await tempDir();
+    const recording = fakeInfo(dir);
+    await runReliably(
+      recording,
+      () => true,
+      { threshold: 0.5, runs: 4, baselineRuns: 12 },
+      { CAINARY_UPDATE_BASELINE: '1' },
+    );
+    expect(parsePayload(recording.attachments[0]?.body ?? '')?.results.runs).toBe(12);
+
+    const normal = fakeInfo(dir);
+    await runReliably(normal, () => true, { threshold: 0.5, runs: 4, baselineRuns: 12 }, {});
+    expect(parsePayload(normal.attachments[0]?.body ?? '')?.results.runs).toBe(4);
+  });
+
   it.each(['', '0', 'false', 'no'])('treats CAINARY_UPDATE_BASELINE=%j as off', async (value) => {
     const info = fakeInfo(await tempDir());
     await runReliably(
