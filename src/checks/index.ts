@@ -152,3 +152,49 @@ export function requireJson<T = unknown>(text: string, validator?: Validator<T>)
   }
   return result.data;
 }
+
+/** Options for {@link requireConsistent}. */
+export interface ConsistencyOptions<T> {
+  /**
+   * Reduces each output to the part that must agree, for example the number of refund days or a
+   * category label. Defaults to the output itself, compared as JSON.
+   */
+  readonly key?: (output: T) => unknown;
+  /** Labels for the outputs in the failure message, such as the inputs that produced them. */
+  readonly labels?: readonly string[];
+}
+
+function keyText(value: unknown): string {
+  if (typeof value === 'string') return JSON.stringify(value);
+  const json = JSON.stringify(value) as string | undefined;
+  return json ?? String(value);
+}
+
+/**
+ * Metamorphic check: outputs for inputs that mean the same thing must agree. Ask the same
+ * question in different words, or change a detail that should not matter, and pass the outputs
+ * here with a `key` that picks out what must stay the same.
+ *
+ * @throws {@link CheckFailure} listing the distinct answers and which outputs gave each.
+ */
+export function requireConsistent<T>(
+  outputs: readonly T[],
+  options: ConsistencyOptions<T> = {},
+): void {
+  if (outputs.length < 2) {
+    throw new RangeError('requireConsistent needs at least 2 outputs to compare');
+  }
+  const { key = (output: T): unknown => output, labels } = options;
+  const groups = new Map<string, string[]>();
+  outputs.forEach((output, i) => {
+    const text = keyText(key(output));
+    const label = labels?.[i] ?? `#${String(i + 1)}`;
+    const group = groups.get(text);
+    if (group === undefined) groups.set(text, [label]);
+    else group.push(label);
+  });
+  if (groups.size > 1) {
+    const parts = [...groups.entries()].map(([text, members]) => `${text} (${members.join(', ')})`);
+    throw new CheckFailure(`Inconsistent answers: ${parts.join(' vs ')}`);
+  }
+}

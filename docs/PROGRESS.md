@@ -41,7 +41,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 - [x] Check helpers: JSON (with any `safeParse` schema), required facts, banned content
 - [x] Most common failure reasons in every verdict
-- [ ] Metamorphic checks (same meaning, different wording)
+- [x] Metamorphic checks (same meaning, different wording): `requireConsistent()`
 - [ ] Vendor-neutral LLM judge helper
 - [ ] Demo suites based on public AI failures
 - [ ] Guide: choosing the number of runs
@@ -57,4 +57,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-23 | Playwright integration and reporter           | [#6](https://github.com/AnatolyGusakovsky/cainary/pull/6) |
 | 2026-12-24 | JSON report and GitHub job summary            | [#7](https://github.com/AnatolyGusakovsky/cainary/pull/7) |
 | 2026-12-24 | Check helpers                                 | [#8](https://github.com/AnatolyGusakovsky/cainary/pull/8) |
-| 2026-12-24 | Failure reasons in verdicts                   | Failure reasons                                           |
+| 2026-12-24 | Failure reasons in verdicts                   | [#9](https://github.com/AnatolyGusakovsky/cainary/pull/9) |
+| 2026-12-25 | Metamorphic consistency check                 | Metamorphic check                                         |
