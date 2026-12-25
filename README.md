@@ -70,6 +70,19 @@ await reliably(
 - `forbidContent(text, patterns)`: none may appear.
 - `requireJson(text, validator?)`: parses JSON even inside a Markdown code fence or between sentences, and validates it with a function or any schema with `safeParse`, such as Zod. It returns the parsed value.
 
+- `requireConsistent(outputs, { key })`: a metamorphic check. Ask the same thing in different words, or change a detail that should not matter, and require the answers to agree on what counts:
+
+```ts
+const wordings = ['Can I return it after 60 days?', 'Is a refund possible 2 months later?'];
+await reliably(
+  async () => {
+    const answers = await Promise.all(wordings.map((q) => askSupportBot(q)));
+    requireConsistent(answers, { key: (a) => /(\d+) days/.exec(a)?.[1], labels: wordings });
+  },
+  { runs: 10, threshold: 0.9 },
+);
+```
+
 Each throws a `CheckFailure` with a readable message. They work outside Playwright too, from `cainary`.
 
 ### Baselines: tell regressions from noise
