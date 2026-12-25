@@ -9,3 +9,4 @@ Each record explains one design choice: the context, the decision and its conseq
 | [0003](0003-statistical-methods.md) | Statistical methods                                                  | Accepted |
 | [0004](0004-playwright-api.md)      | Playwright API: `reliably()` and `cainary/reporter`                  | Accepted |
 | [0005](0005-reports.md)             | Reports: reuse Playwright's reporters, add JSON and GitHub summaries | Accepted |
+| [0006](0006-llm-judge.md)           | A vendor-neutral LLM judge                                           | Accepted |

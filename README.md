@@ -46,7 +46,15 @@ The reason lists the three most common failure messages, so you see why runs fai
 ### Ready-made checks
 
 ```ts
-import { forbidContent, reliably, requireFacts, requireJson } from 'cainary/playwright';
+import {
+  forbidContent,
+  judge,
+  JudgeError,
+  reliably,
+  requireConsistent,
+  requireFacts,
+  requireJson,
+} from 'cainary/playwright';
 
 await reliably(
   async () => {
@@ -82,6 +90,31 @@ await reliably(
   { runs: 10, threshold: 0.9 },
 );
 ```
+
+- `judge(output, { ask, criteria })`: asks a model of your choice to judge qualities no rule can check. You pass an `ask` function that calls your model; Cainary builds the prompt, judges each criterion separately and parses the reply:
+
+```ts
+const ask = async (prompt: string, { signal }: { signal?: AbortSignal }) =>
+  (await myModelClient.complete({ prompt, signal })).text;
+
+await reliably(
+  async ({ signal }) => {
+    const answer = await askSupportBot('My order never arrived and I am furious.');
+    await judge(answer, {
+      ask,
+      signal,
+      criteria: [
+        'Apologises and stays polite',
+        'Offers a concrete next step',
+        'Makes no promise of compensation',
+      ],
+    });
+  },
+  { runs: 10, threshold: 0.8, classifyError: (e) => (e instanceof JudgeError ? 'error' : 'fail') },
+);
+```
+
+Calibrate a judge before trusting it: run it on 30 to 50 outputs a person has labelled and check that they agree. An unusable judge reply throws `JudgeError`, which `classifyError` can count as an errored run. The prompt is exported as `judgePrompt()`.
 
 Each throws a `CheckFailure` with a readable message. They work outside Playwright too, from `cainary`.
 

@@ -42,20 +42,21 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Check helpers: JSON (with any `safeParse` schema), required facts, banned content
 - [x] Most common failure reasons in every verdict
 - [x] Metamorphic checks (same meaning, different wording): `requireConsistent()`
-- [ ] Vendor-neutral LLM judge helper
+- [x] Vendor-neutral LLM judge helper (ADR 0006)
 - [ ] Demo suites based on public AI failures
 - [ ] Guide: choosing the number of runs
 
 ## Log
 
-| Date       | Work                                          | Pull request                                              |
-| ---------- | --------------------------------------------- | --------------------------------------------------------- |
-| 2026-12-22 | Initial commit on `main`, Phase 0 foundations | [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1) |
-| 2026-12-22 | Statistics core and verdicts                  | [#2](https://github.com/AnatolyGusakovsky/cainary/pull/2) |
-| 2026-12-22 | Repeat runner and baseline file support       | [#3](https://github.com/AnatolyGusakovsky/cainary/pull/3) |
-| 2026-12-23 | Dependabot: keep `@types/node` major pinned   | [#5](https://github.com/AnatolyGusakovsky/cainary/pull/5) |
-| 2026-12-23 | Playwright integration and reporter           | [#6](https://github.com/AnatolyGusakovsky/cainary/pull/6) |
-| 2026-12-24 | JSON report and GitHub job summary            | [#7](https://github.com/AnatolyGusakovsky/cainary/pull/7) |
-| 2026-12-24 | Check helpers                                 | [#8](https://github.com/AnatolyGusakovsky/cainary/pull/8) |
-| 2026-12-24 | Failure reasons in verdicts                   | [#9](https://github.com/AnatolyGusakovsky/cainary/pull/9) |
-| 2026-12-25 | Metamorphic consistency check                 | Metamorphic check                                         |
+| Date       | Work                                          | Pull request                                                |
+| ---------- | --------------------------------------------- | ----------------------------------------------------------- |
+| 2026-12-22 | Initial commit on `main`, Phase 0 foundations | [#1](https://github.com/AnatolyGusakovsky/cainary/pull/1)   |
+| 2026-12-22 | Statistics core and verdicts                  | [#2](https://github.com/AnatolyGusakovsky/cainary/pull/2)   |
+| 2026-12-22 | Repeat runner and baseline file support       | [#3](https://github.com/AnatolyGusakovsky/cainary/pull/3)   |
+| 2026-12-23 | Dependabot: keep `@types/node` major pinned   | [#5](https://github.com/AnatolyGusakovsky/cainary/pull/5)   |
+| 2026-12-23 | Playwright integration and reporter           | [#6](https://github.com/AnatolyGusakovsky/cainary/pull/6)   |
+| 2026-12-24 | JSON report and GitHub job summary            | [#7](https://github.com/AnatolyGusakovsky/cainary/pull/7)   |
+| 2026-12-24 | Check helpers                                 | [#8](https://github.com/AnatolyGusakovsky/cainary/pull/8)   |
+| 2026-12-24 | Failure reasons in verdicts                   | [#9](https://github.com/AnatolyGusakovsky/cainary/pull/9)   |
+| 2026-12-25 | Metamorphic consistency check                 | [#10](https://github.com/AnatolyGusakovsky/cainary/pull/10) |
+| 2026-12-25 | LLM judge                                     | LLM judge                                                   |
