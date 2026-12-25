@@ -14,5 +14,16 @@ export {
   requireConsistent,
   requireFacts,
   requireJson,
+  judge,
+  judgePrompt,
+  JudgeError,
 } from './checks/index.js';
-export type { ConsistencyOptions, MatchOptions, Pattern, Validator } from './checks/index.js';
+export type {
+  AskModel,
+  ConsistencyOptions,
+  CriterionVerdict,
+  JudgeOptions,
+  MatchOptions,
+  Pattern,
+  Validator,
+} from './checks/index.js';
