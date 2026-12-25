@@ -134,7 +134,7 @@ Record a baseline on a known-good version and commit `cainary-baseline.json`:
 CAINARY_UPDATE_BASELINE=1 npx playwright test
 ```
 
-From then on, each check is compared with its baseline. A test fails when its pass rate dropped by more than chance explains (one-sided Fisher's exact test, 5% level), even if it is still above the threshold. A small dip is reported as noise. Detecting a drop needs enough runs: 20 runs cannot reliably tell 90% from 70%, but 40 can.
+From then on, each check is compared with its baseline. A test fails when its pass rate dropped by more than chance explains (one-sided Fisher's exact test, 5% level), even if it is still above the threshold. A small dip is reported as noise. Detecting a drop needs enough runs. Record the baseline with more runs than the everyday check, using `baselineRuns`. [Choosing the number of runs](docs/choosing-runs.md) has the numbers.
 
 ### Reports
 
@@ -145,19 +145,20 @@ From then on, each check is compared with its baseline. A test fails when its pa
 
 ### Options
 
-| Option                | Default                 | Meaning                                                                    |
-| --------------------- | ----------------------- | -------------------------------------------------------------------------- |
-| `threshold`           | required                | Minimum pass rate, for example `0.9`. `1` means every run must pass.       |
-| `runs`                | `10`                    | Number of runs.                                                            |
-| `concurrency`         | `1`                     | Runs in flight at once.                                                    |
-| `timeoutMs`           | none                    | Per-run limit. A timed-out run counts as errored and aborts `signal`.      |
-| `budgetMs`            | none                    | Overall limit. Runs that have not started when it ends are skipped.        |
-| `classifyError`       | every throw is a fail   | Return `'error'` for infrastructure errors, which leave the pass rate out. |
-| `strict`              | `false`                 | Require the lower bound of the 95% interval to meet the threshold.         |
-| `failOnRegression`    | `true`                  | Fail on a significant drop against the baseline.                           |
-| `name`                | none                    | Names a check when one test calls `reliably` more than once.               |
-| `baselinePath`        | `cainary-baseline.json` | Relative to the config file. Also settable with `CAINARY_BASELINE`.        |
-| `confidence`, `alpha` | `0.95`, `0.05`          | Interval confidence and significance level.                                |
+| Option                | Default                 | Meaning                                                                      |
+| --------------------- | ----------------------- | ---------------------------------------------------------------------------- |
+| `threshold`           | required                | Minimum pass rate, for example `0.9`. `1` means every run must pass.         |
+| `runs`                | `10`                    | Number of runs.                                                              |
+| `baselineRuns`        | `runs`                  | Runs when recording a baseline; more runs make regressions easier to detect. |
+| `concurrency`         | `1`                     | Runs in flight at once.                                                      |
+| `timeoutMs`           | none                    | Per-run limit. A timed-out run counts as errored and aborts `signal`.        |
+| `budgetMs`            | none                    | Overall limit. Runs that have not started when it ends are skipped.          |
+| `classifyError`       | every throw is a fail   | Return `'error'` for infrastructure errors, which leave the pass rate out.   |
+| `strict`              | `false`                 | Require the lower bound of the 95% interval to meet the threshold.           |
+| `failOnRegression`    | `true`                  | Fail on a significant drop against the baseline.                             |
+| `name`                | none                    | Names a check when one test calls `reliably` more than once.                 |
+| `baselinePath`        | `cainary-baseline.json` | Relative to the config file. Also settable with `CAINARY_BASELINE`.          |
+| `confidence`, `alpha` | `0.95`, `0.05`          | Interval confidence and significance level.                                  |
 
 The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported from `cainary` for use outside Playwright.
 
@@ -165,6 +166,7 @@ The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported
 
 - [Architecture decisions](docs/adr/README.md)
 - [Baseline file format](docs/baseline-format.md)
+- [Choosing the number of runs](docs/choosing-runs.md)
 
 ## Contributing
 

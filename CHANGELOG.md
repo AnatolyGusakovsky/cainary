@@ -19,3 +19,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Failure reasons: each verdict lists the three most common failure messages with counts, in the test error, the annotation, the console summary and the JSON report (`failures`). `summarizeFailures()` is exported from `cainary`.
 - `requireConsistent()`: a metamorphic check that outputs for equivalent inputs agree on a chosen key.
 - `judge()`: a vendor-neutral LLM judge that takes your own `ask` function, judges each criterion separately and throws `JudgeError` on unusable replies. `judgePrompt()` exposes the prompt.
+- `baselineRuns` option: record baselines with more runs than everyday checks, for much higher power to detect regressions.
+- Guide: [choosing the number of runs](docs/choosing-runs.md), with exact power tables.

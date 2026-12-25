@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 4: Checks, demos and docs.** Phases 0, 1 and 3 are done. Phase 2 (promptfoo) was dropped. Next: ready-made check helpers, then demo suites based on public AI failures.
+**Phase 4: Checks, demos and docs.** Phases 0, 1 and 3 are done. Phase 2 (promptfoo) was dropped. Next: demo suites based on public AI failures, then Phase 5 (launch).
 
 ## Phase 0: Foundations
 
@@ -44,7 +44,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Metamorphic checks (same meaning, different wording): `requireConsistent()`
 - [x] Vendor-neutral LLM judge helper (ADR 0006)
 - [ ] Demo suites based on public AI failures
-- [ ] Guide: choosing the number of runs
+- [x] Guide: choosing the number of runs, plus the `baselineRuns` option
 
 ## Log
 
@@ -59,4 +59,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-24 | Check helpers                                 | [#8](https://github.com/AnatolyGusakovsky/cainary/pull/8)   |
 | 2026-12-24 | Failure reasons in verdicts                   | [#9](https://github.com/AnatolyGusakovsky/cainary/pull/9)   |
 | 2026-12-25 | Metamorphic consistency check                 | [#10](https://github.com/AnatolyGusakovsky/cainary/pull/10) |
-| 2026-12-25 | LLM judge                                     | LLM judge                                                   |
+| 2026-12-25 | LLM judge                                     | [#11](https://github.com/AnatolyGusakovsky/cainary/pull/11) |
+| 2026-12-25 | Runs guide and `baselineRuns`                 | Runs guide                                                  |
