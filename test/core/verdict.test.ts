@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate } from '../../src/core/verdict.js';
+import { evaluate, formatPValue } from '../../src/core/verdict.js';
 
 describe('evaluate', () => {
   it('passes when the pass rate meets the threshold', () => {
@@ -109,5 +109,21 @@ describe('evaluate', () => {
         { threshold: 0.5, baseline: { passes: 3, runs: 2 } },
       ),
     ).toThrow(RangeError);
+  });
+});
+
+describe('formatPValue', () => {
+  it('uses three decimals, or "< 0.001" for tiny values', () => {
+    expect(formatPValue(0.0457)).toBe('p = 0.046');
+    expect(formatPValue(0.001)).toBe('p = 0.001');
+    expect(formatPValue(0.0009)).toBe('p < 0.001');
+  });
+
+  it('is used in verdict reasons', () => {
+    const verdict = evaluate(
+      { passes: 5, runs: 40, errors: 0 },
+      { threshold: 0.1, baseline: { passes: 200, runs: 200 } },
+    );
+    expect(verdict.reason).toContain('regressed from 200/200 (p < 0.001)');
   });
 });

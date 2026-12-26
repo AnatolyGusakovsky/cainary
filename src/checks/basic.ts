@@ -76,10 +76,12 @@ export function forbidContent(
 }
 
 /**
- * Anything that can validate a parsed value: a function returning true or false, or a schema
- * object with a `safeParse` method, such as a Zod schema.
+ * Anything that can validate a parsed value: a type guard, a function returning true or false, or
+ * a schema object with a `safeParse` method, such as a Zod schema. Type guards and schemas also
+ * set the return type of {@link requireJson}.
  */
 export type Validator<T> =
+  | ((value: unknown) => value is T)
   | ((value: unknown) => boolean)
   | {
       safeParse: (

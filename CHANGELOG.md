@@ -21,3 +21,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - `judge()`: a vendor-neutral LLM judge that takes your own `ask` function, judges each criterion separately and throws `JudgeError` on unusable replies. `judgePrompt()` exposes the prompt.
 - `baselineRuns` option: record baselines with more runs than everyday checks, for much higher power to detect regressions.
 - Guide: [choosing the number of runs](docs/choosing-runs.md), with exact power tables.
+- Demo suite `examples/ai-failures`: five publicly reported AI failures rebuilt with fictional bots, run in CI against the packed package.
+- `requireJson()` narrows its return type when given a TypeScript type guard.
+- p-values below 0.001 are shown as `p < 0.001`. `formatPValue()` is exported.

@@ -1,4 +1,5 @@
 import type { FailureSummary } from '../core/failures.js';
+import { formatPValue } from '../core/verdict.js';
 import type { CheckPayload } from '../playwright/payload.js';
 
 /** Counts of check outcomes in one run. */
@@ -140,7 +141,7 @@ function result(p: CheckPayload): string {
 function trend(p: CheckPayload): string {
   switch (p.verdict.trend) {
     case 'regressed':
-      return `dropped (p = ${(p.verdict.pValue ?? 0).toFixed(3)})`;
+      return `dropped (${formatPValue(p.verdict.pValue ?? 0)})`;
     case 'noise':
       return 'dipped, likely noise';
     case 'steady':

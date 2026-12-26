@@ -32,10 +32,13 @@ beforeAll(async () => {
  * Copies a fixture project to a temporary folder and installs the packed `cainary` into its
  * node_modules, next to links to this repository's Playwright packages.
  */
-async function project(name: string): Promise<string> {
+async function project(
+  name: string,
+  source = join(root, 'test', 'e2e', 'fixtures', name),
+): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), `cainary-e2e-${name}-`));
   workDirs.push(dir);
-  await cp(join(root, 'test', 'e2e', 'fixtures', name), dir, { recursive: true });
+  await cp(source, dir, { recursive: true, filter: (path) => !path.includes('node_modules') });
   const modules = join(dir, 'node_modules');
   await mkdir(join(modules, '@playwright'), { recursive: true });
   for (const pkg of ['@playwright/test', 'playwright', 'playwright-core']) {
@@ -120,5 +123,24 @@ describe('Playwright integration', () => {
     expect(run.output).toContain('1 passed');
     expect(run.output).toContain('Cainary: 1 check, 1 passed');
     expect(run.code).toBe(0);
+  });
+
+  it('catches every failure in the AI failures demo, and passes the fixed bots', async () => {
+    const dir = await project('demo', join(root, 'examples', 'ai-failures'));
+
+    const good = await playwright(dir);
+    expect(good.output).toContain('Cainary: 7 checks, 7 passed, 0 failed, 0 regressed, 0 flaky');
+    expect(good.code).toBe(0);
+
+    const buggy = await playwright(dir, { DEMO_VERSION: 'buggy' });
+    expect(buggy.code).not.toBe(0);
+    expect(buggy.output).toContain('6 failed');
+    expect(buggy.output).toContain('Failures: Missing "before travel"');
+    expect(buggy.output).toContain('Inconsistent answers: "no" (plain');
+    expect(buggy.output).toContain('Found forbidden "legally binding"');
+    expect(buggy.output).toMatch(
+      /Regression: \d+\/40 passed \(\d+%, 95% CI \d+%–\d+%\); meets the 60% threshold; regressed from 200\/200 \(p < 0\.001\)/,
+    );
+    expect(buggy.output).toContain('the first pick is the cheapest cable');
   });
 });

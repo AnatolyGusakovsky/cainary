@@ -110,3 +110,14 @@ describe('requireJson', () => {
     expect(() => requireJson('1', fails({ issues: [1] }))).toThrow('schema: {"issues":[1]}');
   });
 });
+
+describe('requireJson typing', () => {
+  it('narrows the result with a type guard', () => {
+    const isOrder = (value: unknown): value is { items: string[] } =>
+      typeof value === 'object' && value !== null && 'items' in value;
+    const order = requireJson('{"items": ["a"]}', isOrder);
+    // Compiles only if the guard narrowed the type.
+    const first: string | undefined = order.items[0];
+    expect(first).toBe('a');
+  });
+});

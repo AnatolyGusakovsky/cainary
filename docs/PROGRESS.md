@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 4: Checks, demos and docs.** Phases 0, 1 and 3 are done. Phase 2 (promptfoo) was dropped. Next: demo suites based on public AI failures, then Phase 5 (launch).
+**Phase 5: Launch.** Phases 0, 1, 3 and 4 are done. Phase 2 (promptfoo) was dropped. Next: the v0.1.0 release checklist and a draft launch article for Anatoly to review.
 
 ## Phase 0: Foundations
 
@@ -43,7 +43,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Most common failure reasons in every verdict
 - [x] Metamorphic checks (same meaning, different wording): `requireConsistent()`
 - [x] Vendor-neutral LLM judge helper (ADR 0006)
-- [ ] Demo suites based on public AI failures
+- [x] Demo suites based on public AI failures (`examples/ai-failures`)
 - [x] Guide: choosing the number of runs, plus the `baselineRuns` option
 
 ## Log
@@ -60,4 +60,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-24 | Failure reasons in verdicts                   | [#9](https://github.com/AnatolyGusakovsky/cainary/pull/9)   |
 | 2026-12-25 | Metamorphic consistency check                 | [#10](https://github.com/AnatolyGusakovsky/cainary/pull/10) |
 | 2026-12-25 | LLM judge                                     | [#11](https://github.com/AnatolyGusakovsky/cainary/pull/11) |
-| 2026-12-25 | Runs guide and `baselineRuns`                 | Runs guide                                                  |
+| 2026-12-25 | Runs guide and `baselineRuns`                 | [#12](https://github.com/AnatolyGusakovsky/cainary/pull/12) |
+| 2026-12-26 | Demo suite of public AI failures              | Demo suite                                                  |
