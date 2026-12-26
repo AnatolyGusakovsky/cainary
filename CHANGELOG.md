@@ -29,3 +29,4 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - Requires Node.js 20.19 or newer, the first Node 20 release that can `require()` ES modules, which CommonJS Playwright projects need.
+- The package includes `src`, so source maps and "go to definition" open the TypeScript source.
