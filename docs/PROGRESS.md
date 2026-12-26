@@ -4,7 +4,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 
 ## Current phase
 
-**Phase 5: Launch.** Phases 0, 1, 3 and 4 are done. Phase 2 (promptfoo) was dropped. Next: the v0.1.0 release checklist and a draft launch article for Anatoly to review.
+**Phase 5: Launch.** Phases 0, 1, 3 and 4 are done. Phase 2 (promptfoo) was dropped. The release workflow and the launch article draft are ready. Next: Anatoly publishes 0.1.0 to npm and the article.
 
 ## Phase 0: Foundations
 
@@ -49,7 +49,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 ## Phase 5: Launch
 
 - [x] Version 0.1.0, release workflow with trusted publishing, `docs/RELEASING.md`
-- [ ] Draft launch article for Anatoly to review
+- [x] Draft launch article for Anatoly to review (26 Dec)
 - [ ] First publish to npm (Anatoly, by hand, see `docs/RELEASING.md`)
 - [ ] Announcement posts (Anatoly)
 
@@ -69,4 +69,4 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-25 | LLM judge                                     | [#11](https://github.com/AnatolyGusakovsky/cainary/pull/11) |
 | 2026-12-25 | Runs guide and `baselineRuns`                 | [#12](https://github.com/AnatolyGusakovsky/cainary/pull/12) |
 | 2026-12-26 | Demo suite of public AI failures              | [#13](https://github.com/AnatolyGusakovsky/cainary/pull/13) |
-| 2026-12-26 | Release preparation for 0.1.0                 | Release prep                                                |
+| 2026-12-26 | Release preparation for 0.1.0                 | [#14](https://github.com/AnatolyGusakovsky/cainary/pull/14) |
