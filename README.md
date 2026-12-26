@@ -162,6 +162,10 @@ From then on, each check is compared with its baseline. A test fails when its pa
 
 The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported from `cainary` for use outside Playwright.
 
+## Demo
+
+[examples/ai-failures](examples/ai-failures) rebuilds five publicly reported AI failures, including an invented refund policy, inconsistent legal answers and a chatbot talked into a $1 car sale, with fictional bots, and shows the check that catches each one.
+
 ## Design
 
 - [Architecture decisions](docs/adr/README.md)

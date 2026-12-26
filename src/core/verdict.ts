@@ -51,6 +51,11 @@ export interface Verdict {
   readonly reason: string;
 }
 
+/** Formats a p-value for reports: three decimals, or "p < 0.001" when smaller. */
+export function formatPValue(p: number): string {
+  return p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`;
+}
+
 function percent(value: number): string {
   return `${(value * 100).toFixed(0)}%`;
 }
@@ -113,8 +118,8 @@ export function evaluate(results: RunResults, options: EvaluateOptions): Verdict
     const was = `${String(baseline.passes)}/${String(baseline.runs)}`;
     parts.push(
       trend === 'regressed'
-        ? `regressed from ${was} (p = ${pValue.toFixed(3)})`
-        : `down from ${was}, likely noise (p = ${pValue.toFixed(3)})`,
+        ? `regressed from ${was} (${formatPValue(pValue)})`
+        : `down from ${was}, likely noise (${formatPValue(pValue)})`,
     );
   }
 

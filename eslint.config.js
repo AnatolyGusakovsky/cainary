@@ -4,8 +4,9 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    // Fixture projects import the built package and are checked by the end-to-end tests instead.
-    ignores: ['dist/', 'coverage/', 'node_modules/', 'test/e2e/fixtures/'],
+    // Fixture and example projects import the built package; they are type-checked after the
+    // build (`npm run typecheck:examples`) and run by the end-to-end tests.
+    ignores: ['dist/', 'coverage/', 'node_modules/', 'test/e2e/fixtures/', 'examples/'],
   },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
