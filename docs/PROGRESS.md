@@ -46,6 +46,13 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Demo suites based on public AI failures (`examples/ai-failures`)
 - [x] Guide: choosing the number of runs, plus the `baselineRuns` option
 
+## Phase 5: Launch
+
+- [x] Version 0.1.0, release workflow with trusted publishing, `docs/RELEASING.md`
+- [ ] Draft launch article for Anatoly to review
+- [ ] First publish to npm (Anatoly, by hand, see `docs/RELEASING.md`)
+- [ ] Announcement posts (Anatoly)
+
 ## Log
 
 | Date       | Work                                          | Pull request                                                |
@@ -61,4 +68,5 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-25 | Metamorphic consistency check                 | [#10](https://github.com/AnatolyGusakovsky/cainary/pull/10) |
 | 2026-12-25 | LLM judge                                     | [#11](https://github.com/AnatolyGusakovsky/cainary/pull/11) |
 | 2026-12-25 | Runs guide and `baselineRuns`                 | [#12](https://github.com/AnatolyGusakovsky/cainary/pull/12) |
-| 2026-12-26 | Demo suite of public AI failures              | Demo suite                                                  |
+| 2026-12-26 | Demo suite of public AI failures              | [#13](https://github.com/AnatolyGusakovsky/cainary/pull/13) |
+| 2026-12-26 | Release preparation for 0.1.0                 | Release prep                                                |
