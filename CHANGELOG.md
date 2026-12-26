@@ -24,3 +24,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Demo suite `examples/ai-failures`: five publicly reported AI failures rebuilt with fictional bots, run in CI against the packed package.
 - `requireJson()` narrows its return type when given a TypeScript type guard.
 - p-values below 0.001 are shown as `p < 0.001`. `formatPValue()` is exported.
+- Release workflow: publishing a GitHub release publishes to npm with trusted publishing and provenance. See `docs/RELEASING.md`.
+
+### Changed
+
+- Requires Node.js 20.19 or newer, the first Node 20 release that can `require()` ES modules, which CommonJS Playwright projects need.

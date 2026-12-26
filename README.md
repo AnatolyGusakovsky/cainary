@@ -4,7 +4,7 @@ Statistically reliable tests for AI features, as a [Playwright Test](https://pla
 
 AI features give different answers on every run, so a single green test proves little and a single red one may be noise. Cainary runs each AI check several times, reports the pass rate with a confidence interval, and compares it with a stored baseline, so a real regression is told apart from random variation.
 
-> **Status:** early development. Nothing is published to npm yet. See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Status:** preparing the first release, 0.1.0. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## What it will do
 
@@ -14,9 +14,15 @@ AI features give different answers on every run, so a single green test proves l
 - Provide ready-made checks: JSON schema, required facts, banned content, change-the-input (metamorphic) checks and a vendor-neutral LLM judge.
 - Produce console, JUnit XML and HTML reports for CI.
 
-## Usage
+## Install
 
-> Not on npm yet. These examples show the API as it works on `main`.
+```sh
+npm install -D cainary
+```
+
+Requires Node.js 20.19 or newer and `@playwright/test` 1.40 or newer.
+
+## Usage
 
 Wrap an AI check in `reliably` inside any Playwright test:
 
@@ -171,6 +177,10 @@ The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported
 - [Architecture decisions](docs/adr/README.md)
 - [Baseline file format](docs/baseline-format.md)
 - [Choosing the number of runs](docs/choosing-runs.md)
+
+## Releases
+
+See [CHANGELOG.md](CHANGELOG.md) and [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Contributing
 
