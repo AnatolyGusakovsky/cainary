@@ -49,7 +49,7 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 ## Phase 5: Launch
 
 - [x] Version 0.1.0, release workflow with trusted publishing, `docs/RELEASING.md`
-- [x] Draft launch article for Anatoly to review ([draft](https://claude.ai/artifact/U4yA8WDBftBGWqtoed7T1f), 26 Dec)
+- [x] Draft launch article for Anatoly to review (26 Dec)
 - [ ] First publish to npm (Anatoly, by hand, see `docs/RELEASING.md`)
 - [ ] Announcement posts (Anatoly)
 
