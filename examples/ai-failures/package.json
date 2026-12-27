@@ -7,7 +7,6 @@
     "test:buggy": "DEMO_VERSION=buggy playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1",
     "cainary": "file:../.."
   }
 }

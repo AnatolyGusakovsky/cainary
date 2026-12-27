@@ -34,3 +34,6 @@ jobs:
       - run: npm run build
       - run: npm run typecheck:examples
       - run: npm run test:e2e
+      - name: Demo, run in place as its README says
+        working-directory: examples/ai-failures
+        run: npm install && npm test

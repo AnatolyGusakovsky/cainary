@@ -12,7 +12,7 @@ Each test here rebuilds a publicly reported AI failure with a small fictional bo
 
 ## Run it
 
-From a clone of this repository, build Cainary first, then run the demo:
+From a clone of this repository, build Cainary first, then run the demo. The demo links to your build and uses the repository's own Playwright install, so there is only one copy of Playwright:
 
 ```sh
 npm install && npm run build          # in the repository root
