@@ -51,7 +51,8 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 - [x] Version 0.1.0, release workflow with trusted publishing, `docs/RELEASING.md`
 - [x] Draft launch article for Anatoly to review (26 Dec)
 - [ ] First publish to npm (Anatoly, by hand, see `docs/RELEASING.md`)
-- [ ] Announcement posts (Anatoly)
+- [x] Outreach plan: communities, curated lists, conference calls for talks, talk abstract draft (27 Dec)
+- [ ] Announcement posts and talk submissions (Anatoly)
 
 ## Log
 
@@ -70,3 +71,4 @@ The working log for Cainary's build. The plan, phases and definitions of done li
 | 2026-12-25 | Runs guide and `baselineRuns`                 | [#12](https://github.com/AnatolyGusakovsky/cainary/pull/12) |
 | 2026-12-26 | Demo suite of public AI failures              | [#13](https://github.com/AnatolyGusakovsky/cainary/pull/13) |
 | 2026-12-26 | Release preparation for 0.1.0                 | [#14](https://github.com/AnatolyGusakovsky/cainary/pull/14) |
+| 2026-12-27 | Demo runs in place as its README says         | [#16](https://github.com/AnatolyGusakovsky/cainary/pull/16) |
