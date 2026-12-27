@@ -1,0 +1,11 @@
+{
+  "//": "Type-checks the demo against the repository's own build, without installing it. Playwright reads tsconfig.json, so the path mapping lives here instead: at run time it would point imports at .d.ts files.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "cainary": ["../../dist/index.d.ts"],
+      "cainary/playwright": ["../../dist/playwright/index.d.ts"],
+      "cainary/reporter": ["../../dist/reporters/index.d.ts"]
+    }
+  }
+}
