@@ -6,7 +6,7 @@ AI features give different answers on every run, so a single green test proves l
 
 > **Status:** preparing the first release, 0.1.0. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-## What it will do
+## What it does
 
 - Run a check N times inside a Playwright test and pass on a pass-rate threshold, such as "at least 8 of 10".
 - Report each pass rate with a 95% Wilson confidence interval, and pass^k, the chance that k runs in a row all pass.
@@ -147,7 +147,7 @@ From then on, each check is compared with its baseline. A test fails when its pa
 - **Console:** `cainary/reporter` prints a summary at the end of the run, listing failed, regressed and flaky checks.
 - **JUnit and HTML:** keep using Playwright's own `junit` and `html` reporters. Each check's verdict appears as a `cainary` property in the JUnit XML and as an annotation in the HTML report.
 - **JSON:** `['cainary/reporter', { outputFile: 'results/cainary.json' }]` writes every check's numbers for dashboards and scripts.
-- **GitHub Actions:** the reporter adds a results table to the job summary automatically. Pass `githubSummary: false` to turn it off.
+- **GitHub Actions:** the reporter adds a results table to the job summary automatically. Pass `githubSummary: false` to turn it off. [Running Cainary in CI](docs/ci.md) has ready-to-copy workflows for checks and baselines.
 
 ### Options
 
@@ -177,6 +177,7 @@ The runner-independent core (`repeat`, `evaluate`, baseline helpers) is exported
 - [Architecture decisions](docs/adr/README.md)
 - [Baseline file format](docs/baseline-format.md)
 - [Choosing the number of runs](docs/choosing-runs.md)
+- [Running Cainary in CI](docs/ci.md)
 
 ## Releases
 
