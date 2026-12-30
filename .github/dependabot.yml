@@ -12,6 +12,11 @@ updates:
       # versions (see "engines") lack. Bump the major on purpose, not automatically.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # typescript-eslint supports TypeScript below 6.1 only (peer range checked on
+      # 30 Dec 2026), so a TypeScript major breaks `npm ci`. Move both together once
+      # typescript-eslint supports the new major.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
